@@ -116,7 +116,10 @@ jobs:
 
       - name: Prepare lowercase image name
         id: image
-        run: echo "name=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_OUTPUT"
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY,,}"
+          REPO_NAME="${REPO_NAME%-}"
+          echo "name=ghcr.io/${REPO_NAME}" >> "$GITHUB_OUTPUT"
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v6
