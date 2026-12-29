@@ -114,12 +114,6 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Prepare lowercase image name
-        id: image
-        run: |
-          REPO_NAME="${GITHUB_REPOSITORY,,}"
-          REPO_NAME="${REPO_NAME%-}"
-          echo "name=ghcr.io/${REPO_NAME}" >> "$GITHUB_OUTPUT"
 
       - name: Prepare lowercase image name
         id: image
